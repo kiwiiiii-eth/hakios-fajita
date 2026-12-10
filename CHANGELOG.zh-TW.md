@@ -3,6 +3,15 @@
 HakiOS for OnePlus 6T 的每一個版本。完整說明（含各版已知問題）在 [`releases/`](releases/) 與
 [Releases 頁面](https://github.com/kiwiiiii-eth/hakios-fajita/releases)。[English](CHANGELOG.md)
 
+## [0.9.1-beta] — 2026-12-10
+
+### 修正
+- 新安裝可以開機了：第一次開機建立系統鑰匙包的 `aks_restore`，從 0.8.8 起套件裡是沒簽章的版本（#7）。
+- `./run.sh` 照它說的不保留手機上的資料：它的參數改成在開機參數最前面和最後面各放一份。
+
+### 新增
+- `beta/LINUX.md`：在 Linux（Arch／CachyOS）上使用套件（#8）。
+
 ## [0.9-beta] — 2026-12-04
 
 ### 新增

@@ -3,6 +3,15 @@
 Every release of HakiOS for the OnePlus 6T. The full notes, with the known issues of each, are in [`releases/`](releases/)
 and on the [releases page](https://github.com/kiwiiiii-eth/hakios-fajita/releases). [繁體中文](CHANGELOG.zh-TW.md)
 
+## [0.9.1-beta] — 2026-12-10
+
+### Fixed
+- A new install starts again: `aks_restore`, which makes the system keybag on the first start, was shipped unsigned since 0.8.8 (#7).
+- `./run.sh` keeps nothing on the phone, as it says: its arguments now go at both ends of the boot line.
+
+### Added
+- `beta/LINUX.md`: the kit on Linux (Arch / CachyOS) (#8).
+
 ## [0.9-beta] — 2026-12-04
 
 ### Added
