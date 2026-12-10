@@ -1,11 +1,11 @@
-# HakiOS / OPiOS 0.9 on Linux: a CachyOS / Arch install guide
+# HakiOS / OPiOS 0.9.1 on Linux: a CachyOS / Arch install guide
 
 The kit is documented for macOS and Homebrew. It runs on Arch-based distros with little more than
 the packages `setup.sh` itself names — this is the path we actually took, written down.
 
-Companion to [issue #7](https://github.com/kiwiiiii-eth/hakios-fajita/issues/7): a **fresh install
-cannot boot until `aks_restore` is signed**, see *§5 Known traps → Trap 1*. Upgrades over an existing
-install are unaffected.
+Companion to [issue #7](https://github.com/kiwiiiii-eth/hakios-fajita/issues/7): with the kits 0.8.8 to 0.9
+a **fresh install cannot boot until `aks_restore` is signed**, see *§5 Known traps → Trap 1*. Since 0.9.1 the
+kit ships it signed. Upgrades over an existing install were never affected.
 
 Verified on: OnePlus 6T (A6013, T-Mobile, converted to international), OOS 9.0.12, bootloader
 unlocked, 8 GB / 128 GB · CachyOS · kit `hakios-6t-v0.9-beta` · iOS 16.5 (20F66) IPSW for
@@ -41,12 +41,13 @@ grep -a 'keybagd\|SpringBoard' work/out/logs/run-*.txt
 ## 2. Build once
 
 ```sh
-tar xzf hakios-6t-v0.9-beta.tar.gz && cd hakios-6t-v0.9-beta
+tar xzf hakios-6t-v0.9.1-beta.tar.gz && cd hakios-6t-v0.9.1-beta
 LDID="$PWD/linuxbin/ldid" ./setup.sh ~/Downloads/iPhone10,3,iPhone10,6_16.5_20F66_Restore.ipsw
 ```
 
-`LDID=` is honoured by `build.sh` (`${LDID:-ldid}`) and is worth passing explicitly: if signing fails
-there, the build continues without telling you, which is Trap 1 below.
+`LDID=` is honoured by `build.sh` (`${LDID:-ldid}`) when it compiles, and is worth passing explicitly: if
+signing fails there, the build continues without telling you. The kit's own programs come prebuilt; since
+0.9.1 `aks_restore` among them is signed, and the kit is not made without it.
 
 Sanity check when it finishes:
 
@@ -95,10 +96,10 @@ so later boots skip `aks_restore` entirely.
 
 ## 5. Known traps
 
-### Trap 1 — a fresh install cannot boot: `aks_restore` is unsigned
+### Trap 1 — a fresh install cannot boot: `aks_restore` is unsigned (kits 0.8.8 to 0.9; fixed in 0.9.1)
 
-Reported in [issue #7](https://github.com/kiwiiiii-eth/hakios-fajita/issues/7). The kit as published
-ships `prebuilt/userland/aks_restore` unsigned — sha256 `62b7b421…cffa8ad`, the very file the kit's
+Reported in [issue #7](https://github.com/kiwiiiii-eth/hakios-fajita/issues/7). The kits 0.8.8, 0.8.9 and 0.9
+ship `prebuilt/userland/aks_restore` unsigned — sha256 `62b7b421…cffa8ad`, the very file the kit's
 own `SHA256SUMS` lists — and that program is what creates iOS's system keybag on first boot. Without
 a signature AppleKeyStore refuses it:
 
@@ -128,6 +129,8 @@ LDID="$PWD/linuxbin/ldid" ./setup.sh <IPSW>     # rebuild the image with it
 
 ### Trap 2 — `setup.sh` refuses the kit once you edit it
 
+(With 0.9.1 nothing needs this: it is only for changes of your own.)
+
 `setup.sh` verifies every shipped file against `SHA256SUMS` and has no override. Any local change
 (a signature, a patch) stops step 1 dead. Either keep your changes out of the manifest's reach, or
 re-bless the exact lines and keep a backup:
@@ -141,10 +144,13 @@ shasum -a 256 -c SHA256SUMS        # must print only OK
 Paths in `SHA256SUMS` carry a leading `./`. Re-blessing narrows the check to "everything except the
 files I edited on purpose"; it still catches a corrupted download for everything else.
 
-### Trap 3 — boot arguments append, and the last copy wins
+### Trap 3 — the kernel takes the last copy of a boot argument, init the first
 
-`EXTRA="a=1 b=2"` appends to the boot line; the kernel honours the **later** occurrence (proved by
-`var_store=1 … var_store=0` producing a memory filesystem). Measured while chasing Trap 1:
+The kernel honours the **last** copy of an argument; init (user space: `var_store`, `var_hfs`, …) the
+**first**. Up to 0.9, `run.sh` appended its `var_store=0 ufs_write=0` and `EXTRA=`, so the kernel took
+them but init did not: on a phone that keeps a `/private/var`, a run read it. Since 0.9.1 they go at both
+ends of the boot line, and win in both. Measured while chasing Trap 1 (kernel arguments, so the appended
+copy counted):
 
 | boot line | `aks_restore` |
 |---|---|
@@ -182,10 +188,9 @@ A growing byte count and a `SpringBoard` pid mean it is still starting.
 
 ---
 
-## 6. What a Linux host has to change today
+## 6. What a Linux host has to change
 
-Everything below is host-side; the phone and its firmware are untouched. Once issue #7 is fixed
-upstream this section shrinks to nothing.
+Nothing, with 0.9.1. With a 0.8.8 to 0.9 kit, host-side only (the phone and its firmware are untouched):
 
 | Change | Why |
 |---|---|
