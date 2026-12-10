@@ -101,11 +101,11 @@ Every driver behind these, and how the 6T compares with upstream's phone: [Hardw
 
 You need a **OnePlus 6T** (fajita) with an **unlocked bootloader**, a **Mac** with [Homebrew](https://brew.sh), Apple's
 **iOS 16.5 IPSW for iPhone X** (build 20F66, downloaded by you) and about 15 GB of free disk. Get
-`hakios-6t-v0.9-beta.tar.gz` from the [latest release](https://github.com/kiwiiiii-eth/hakios-fajita/releases/latest):
+`hakios-6t-v0.9.1-beta.tar.gz` from the [latest release](https://github.com/kiwiiiii-eth/hakios-fajita/releases/latest):
 
 ```sh
 brew install python sevenzip zstd coreutils android-platform-tools ldid
-tar xzf hakios-6t-v0.9-beta.tar.gz && cd hakios-6t-v0.9-beta
+tar xzf hakios-6t-v0.9.1-beta.tar.gz && cd hakios-6t-v0.9.1-beta
 ./setup.sh ~/Downloads/iPhone10,3,iPhone10,6_16.5_20F66_Restore.ipsw   # once
 ./run.sh        # try it from the Mac: nothing is flashed
 ./install.sh    # or install it: the phone then starts iOS by itself

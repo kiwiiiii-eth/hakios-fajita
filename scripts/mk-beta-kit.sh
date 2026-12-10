@@ -43,6 +43,12 @@ for f in "$K"/userland/obj/*; do
 	cp "$f" "$OUT/prebuilt/userland/"
 done
 cp "$K/userland/hello" "$OUT/prebuilt/userland/hello"      # (built beside obj/, not in it; PREBUILT=1 takes it from prebuilt/)
+# aks_restore, signed with its entitlement here: obj/ may hold it unsigned (build.sh signs only what it compiles, and
+# quietly), and unsigned it cannot make the system keybag, so a new install never boots (issue #7)
+command -v ldid >/dev/null || { echo "mk-beta-kit.sh: no ldid: aks_restore cannot be signed" >&2; exit 1; }
+ldid -S"$K/userland/src/aks_restore.entitlements" "$OUT/prebuilt/userland/aks_restore"
+ldid -e "$OUT/prebuilt/userland/aks_restore" | grep -q com.apple.keystore.device ||
+	{ echo "mk-beta-kit.sh: aks_restore has no com.apple.keystore.device: a new install would not boot" >&2; exit 1; }
 # HakiReboot (apps/HakiReboot), built and signed here, since a tester has no Xcode; setup.sh puts it in the prefix. Its
 # Fastboot button needs the kernel's REBOOT8998 (kern.hakios.reboot_to): a kit without it would ship a dead button.
 # HAKIREBOOT=0 leaves it out.

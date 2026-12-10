@@ -99,11 +99,11 @@ slot。也可以從 Mac 開機，什麼都不刷。
 
 需要：**已解鎖 bootloader 的 OnePlus 6T**（fajita）、裝好 [Homebrew](https://brew.sh) 的 **Mac**、自己下載的
 **iPhone X iOS 16.5 IPSW**（20F66），以及約 15 GB 空間。從[最新版本](https://github.com/kiwiiiii-eth/hakios-fajita/releases/latest)下載
-`hakios-6t-v0.9-beta.tar.gz`：
+`hakios-6t-v0.9.1-beta.tar.gz`：
 
 ```sh
 brew install python sevenzip zstd coreutils android-platform-tools ldid
-tar xzf hakios-6t-v0.9-beta.tar.gz && cd hakios-6t-v0.9-beta
+tar xzf hakios-6t-v0.9.1-beta.tar.gz && cd hakios-6t-v0.9.1-beta
 ./setup.sh ~/Downloads/iPhone10,3,iPhone10,6_16.5_20F66_Restore.ipsw   # 只跑一次
 ./run.sh        # 從 Mac 開機試用：不刷任何分區
 ./install.sh    # 或安裝到手機：之後按電源鍵直接進 iOS
