@@ -1,5 +1,5 @@
 #!/bin/bash
-# HakiOS on the OnePlus 6T, Beta 0.8.5: one run from the Mac (./install.sh puts HakiOS on the phone instead). The phone on USB, in Android, fastboot or the loader: it is taken to the
+# HakiOS on the OnePlus 6T, Beta 0.9.1: one run from the Mac (./install.sh puts HakiOS on the phone instead). The phone on USB, in Android, fastboot or the loader: it is taken to the
 # loader, the 2.6 GB system image is sent over USB (about a minute), and the kernel runs for SECS seconds (an hour by
 # default); then iOS stops -- the screen keeps its last picture, and touch does nothing -- so the phone is sent back to
 # ABL's fastboot screen at once, where it is plain that the run is over. The log is written to work/out/logs/ as it runs.
@@ -29,11 +29,14 @@ The phone boots HakiOS for ${SECS:-3600} s; when the lock screen is up (about 4 
 The log: $WORK/out/logs/$NAME.txt
 EOF
 cd "$WORK"
-# /private/var is NOT kept on the phone in this Beta (var_store=0 ufs_write=0): keeping it needs a partition "darwin" cut
-# from userdata, which this kit does not make. Each run starts from the data volume setup.sh built; within a run, a
-# network once joined is joined again by itself (after a drop, or Wi-Fi off and on).
-SECS=${SECS:-3600} NAME=$NAME USBIMG=$WORK/out/hakios-fajita-usb.img hakios-fajita/scripts/run-darwin-live.sh "" "" \
-	" var_store=0 ufs_write=0${EXTRA:+ $EXTRA}" || true
+# A run keeps nothing and writes nothing on the phone (var_store=0 ufs_write=0, and var_hfs=none: no data volume, so
+# /private/var is a memory filesystem); within a run, a network once joined is joined again by itself. These and EXTRA
+# go at both ends of the boot line: the kernel takes the LAST copy of an argument and init the FIRST, and the
+# configuration's own var_store=1 ufs_write=1 var_hfs=1 sit in between (only appended, init took those, and a run on an
+# installed phone read the /private/var kept on its flash).
+RUNARGS="var_store=0 var_hfs=none ufs_write=0${EXTRA:+ $EXTRA}"
+SECS=${SECS:-3600} NAME=$NAME USBIMG=$WORK/out/hakios-fajita-usb.img PRE="$RUNARGS" \
+	hakios-fajita/scripts/run-darwin-live.sh "" "" " $RUNARGS" || true
 # the run is over: iOS has stopped (time's up, or fastboot oem stop), but its last picture stays on the screen and looks like
 # a phone that no longer answers touch. Back to ABL's fastboot screen, so that it is plain.
 timeout 10 fastboot reboot >/dev/null 2>&1 || true
