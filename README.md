@@ -13,7 +13,7 @@
 
 [繁體中文](README.zh-TW.md) · [Install guide](beta/README.md) · [Release notes](releases/v0.9-beta.md) · [Changelog](CHANGELOG.md) · [Docs](#documentation)
 
-🧪 **iOS 26 debug build (in progress)**: [status](docs/ios26.md) · [sources (`ios26` branch)](https://github.com/kiwiiiii-eth/hakios-xnu-kernel/tree/ios26)
+⏸️ **iOS 26 debug build (paused)**: unlikely to be maintained, updates on hold. [Where it stopped](docs/ios26.md) · [sources (`ios26` branch)](https://github.com/kiwiiiii-eth/hakios-xnu-kernel/tree/ios26)
 
 <img src="docs/images/bootscreen-v09.png" width="270" alt="The HakiOS boot screen on a OnePlus 6T: the mark and a thin progress bar that follows the real start, up to the lock screen">
 

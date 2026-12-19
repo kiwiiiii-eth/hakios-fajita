@@ -13,7 +13,7 @@
 
 [English](README.md) · [安裝說明](beta/README.md#繁體中文) · [版本說明](releases/v0.9-beta.md#繁體中文) · [更新紀錄](CHANGELOG.zh-TW.md) · [文件](#文件)
 
-🧪 **iOS 26 除錯版（開發中）**：[現況](docs/ios26.zh-TW.md) · [原始碼（`ios26` 分支）](https://github.com/kiwiiiii-eth/hakios-xnu-kernel/tree/ios26)
+⏸️ **iOS 26 除錯版（暫緩）**：未來不太會維護，暫停更新。[停在哪裡](docs/ios26.zh-TW.md) · [原始碼（`ios26` 分支）](https://github.com/kiwiiiii-eth/hakios-xnu-kernel/tree/ios26)
 
 <img src="docs/images/bootscreen-v09.png" width="270" alt="OnePlus 6T 上的 HakiOS 開機畫面：標誌和一條細進度條，依實際開機進度跑到鎖定畫面">
 

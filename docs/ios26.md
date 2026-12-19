@@ -1,6 +1,10 @@
-# iOS 26 on the OnePlus 6T (debug build, in progress)
+# iOS 26 on the OnePlus 6T (debug build, paused)
 
 [繁體中文](ios26.zh-TW.md)
+
+> [!NOTE]
+> **Paused since 2026-12-20.** The iOS 26 line is unlikely to be maintained, and updates are on hold. What follows is
+> where it stopped. For a phone to use, take the iOS 16.5 builds: [latest release](https://github.com/kiwiiiii-eth/hakios-fajita/releases/latest).
 
 > [!WARNING]
 > **A debug build for development, not a Beta for everyday use.** There is no kit and no `setup.sh`: it is booted from a

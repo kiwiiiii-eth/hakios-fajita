@@ -1,6 +1,10 @@
-# iOS 26 在 OnePlus 6T（除錯版，進行中）
+# iOS 26 在 OnePlus 6T（除錯版，暫緩）
 
 [English](ios26.md)
+
+> [!NOTE]
+> **2026-12-20 起暫緩**：iOS 26 線未來不太會維護，暫停更新。下面是停下時的狀態。
+> 想日常使用請用 iOS 16.5 的版本：[最新 release](https://github.com/kiwiiiii-eth/hakios-fajita/releases/latest)。
 
 > [!WARNING]
 > **這是開發中的除錯版，不是給一般人用的 Beta。** 沒有安裝包、沒有 `setup.sh`；只能從 Mac 以 RAM 開機測試。
